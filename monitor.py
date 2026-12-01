@@ -312,6 +312,22 @@ def extraer_pronostico_shn(html, ahora=None):
 
 
 def consultar_pronostico_shn():
+    url_rss = "https://www.hidro.gob.ar/RSS/PMrss.asp"
+
+    contenido = descargar(url_rss)
+
+    root = ET.fromstring(contenido)
+    item = root.find("./channel/item")
+
+    if item is None:
+        raise RuntimeError("RSS pronostico SHN sin boletin")
+
+    html = item.findtext("description")
+
+    if not html:
+        raise RuntimeError("RSS pronostico SHN sin contenido")
+
+    return extraer_pronostico_shn(html)
     contenido = descargar(URL_PRONOSTICO_SHN)
 
     return extraer_pronostico_shn(
