@@ -49,90 +49,179 @@ def descargar(url, evitar_cache=False):
 
 def normalizar_columna(texto):
     texto = unicodedata.normalize("NFKD", texto or "")
-    return "".join(c for c in texto if not unicodedata.combining(c)).casefold().strip()
+    return "".join(
+        c for c in texto if not unicodedata.combining(c)
+    ).casefold().strip()
 
 
 def consultar_estaciones_shn():
     contenido = descargar(URL_SHN, evitar_cache=True)
-        try:
+
+    # Compatibilidad con UTF-8 y Windows-1252.
+    try:
         texto = contenido.decode("utf-8-sig")
+        print("CODIFICACION SHN: UTF-8")
     except UnicodeDecodeError:
         texto = contenido.decode("cp1252").lstrip("\ufeff")
+        print("CODIFICACION SHN: Windows-1252")
+
     lector = csv.DictReader(io.StringIO(texto), delimiter=";")
     columnas = lector.fieldnames or []
-    columnas_normalizadas = {normalizar_columna(c): c for c in columnas}
+    columnas_normalizadas = {
+        normalizar_columna(c): c for c in columnas
+    }
+
     fecha_col = columnas_normalizadas.get("fecha y hora")
+
     if not fecha_col:
         raise RuntimeError("SHN: falta columna Fecha y hora")
 
     estaciones = {
-        "san_fernando": ("San Fernando", ["san fernando"]),
-        "pilote_norden": ("Pilote Norden", ["pilote norden", "pilote nordern"]),
-        "martin_garcia": ("Martín García", ["martin garcia", "isla martin garcia"]),
+        "san_fernando": (
+            "San Fernando",
+            ["san fernando"]
+        ),
+        "pilote_norden": (
+            "Pilote Norden",
+            ["pilote norden", "pilote nordern"]
+        ),
+        "martin_garcia": (
+            "Martín García",
+            ["martin garcia", "isla martin garcia"]
+        ),
     }
+
     seleccion = {}
+
     for clave, (nombre, alternativas) in estaciones.items():
-        columna = next((columnas_normalizadas[a] for a in alternativas
-                        if a in columnas_normalizadas), None)
+        columna = next(
+            (
+                columnas_normalizadas[a]
+                for a in alternativas
+                if a in columnas_normalizadas
+            ),
+            None
+        )
+
         if columna is None:
-            print(f"AVISO SHN: no se encontro columna {nombre}. Disponibles: {columnas}")
+            print(
+                f"AVISO SHN: no se encontro columna "
+                f"{nombre}. Disponibles: {columnas}"
+            )
+
         seleccion[clave] = columna
 
     mediciones = {clave: [] for clave in estaciones}
+
     for fila in lector:
         try:
-            fecha = datetime.strptime((fila.get(fecha_col) or "").strip(), "%d/%m/%Y %H:%M")
+            fecha = datetime.strptime(
+                (fila.get(fecha_col) or "").strip(),
+                "%d/%m/%Y %H:%M"
+            )
         except ValueError:
             continue
+
         for clave, columna in seleccion.items():
             if not columna:
                 continue
+
             valor = (fila.get(columna) or "").strip()
+
             try:
                 altura = float(valor.replace(",", "."))
             except ValueError:
                 continue
+
             if not (-5 < altura < 10):
                 continue
-            mediciones[clave].append({"fecha": fecha.isoformat(), "altura_m": altura})
+
+            mediciones[clave].append({
+                "fecha": fecha.isoformat(),
+                "altura_m": altura
+            })
 
     resultado = {}
     ahora = datetime.now(ZONA_ARGENTINA)
+
     for clave, (nombre, _) in estaciones.items():
-        datos = sorted(mediciones[clave], key=lambda x: x["fecha"])
+        datos = sorted(
+            mediciones[clave],
+            key=lambda x: x["fecha"]
+        )
+
         if not datos:
             resultado[clave] = None
-            print(f"AVISO SHN: {nombre} sin mediciones disponibles")
+            print(
+                f"AVISO SHN: {nombre} "
+                "sin mediciones disponibles"
+            )
             continue
+
         ultimo = datos[-1]
         anterior = datos[-2] if len(datos) > 1 else None
-        diferencia = round(ultimo["altura_m"] - anterior["altura_m"], 2) if anterior else None
-        tendencia = ("SIN DATOS ANTERIORES" if diferencia is None else
-                     "SUBIENDO" if diferencia > 0 else
-                     "BAJANDO" if diferencia < 0 else "ESTABLE")
-        fecha_ultima = datetime.fromisoformat(ultimo["fecha"]).replace(tzinfo=ZONA_ARGENTINA)
-        antiguedad = round((ahora - fecha_ultima).total_seconds() / 60, 1)
+
+        diferencia = (
+            round(
+                ultimo["altura_m"] - anterior["altura_m"],
+                2
+            )
+            if anterior else None
+        )
+
+        tendencia = (
+            "SIN DATOS ANTERIORES" if diferencia is None else
+            "SUBIENDO" if diferencia > 0 else
+            "BAJANDO" if diferencia < 0 else
+            "ESTABLE"
+        )
+
+        fecha_ultima = datetime.fromisoformat(
+            ultimo["fecha"]
+        ).replace(tzinfo=ZONA_ARGENTINA)
+
+        antiguedad = round(
+            (ahora - fecha_ultima).total_seconds() / 60,
+            1
+        )
+
         resultado[clave] = {
             "estacion": nombre,
             "fuente": "Servicio de Hidrografia Naval",
             "altura_m": ultimo["altura_m"],
             "fecha_medicion": ultimo["fecha"],
-            "altura_anterior_m": anterior["altura_m"] if anterior else None,
+            "altura_anterior_m": (
+                anterior["altura_m"] if anterior else None
+            ),
             "diferencia_m": diferencia,
             "tendencia": tendencia,
             "antiguedad_min": antiguedad,
-            "medicion_antigua": antiguedad > UMBRAL_ANTIGUEDAD_SHN_MIN,
-            "umbral_antiguedad_min": UMBRAL_ANTIGUEDAD_SHN_MIN,
+            "medicion_antigua": (
+                antiguedad > UMBRAL_ANTIGUEDAD_SHN_MIN
+            ),
+            "umbral_antiguedad_min": (
+                UMBRAL_ANTIGUEDAD_SHN_MIN
+            ),
             "cantidad_mediciones": len(datos),
         }
-        print(f"SHN {nombre}: {ultimo['altura_m']} m; Fecha: {ultimo['fecha']}; Tendencia: {tendencia}")
+
+        print(
+            f"SHN {nombre}: {ultimo['altura_m']} m; "
+            f"Fecha: {ultimo['fecha']}; "
+            f"Tendencia: {tendencia}"
+        )
+
     if not any(resultado.values()):
-        raise RuntimeError("SHN no devolvio mediciones para ninguna de las tres estaciones")
+        raise RuntimeError(
+            "SHN no devolvio mediciones "
+            "para ninguna de las tres estaciones"
+        )
+
     return resultado, mediciones
 
 
 class LectorTablasSHN(HTMLParser):
-    """Extrae filas de tablas HTML, incluidas celdas con texto anidado."""
+    """Extrae filas de tablas HTML."""
 
     def __init__(self):
         super().__init__()
@@ -146,6 +235,7 @@ class LectorTablasSHN(HTMLParser):
         if tag == "tr":
             self.en_fila = True
             self.celdas = []
+
         elif tag in ("td", "th") and self.en_fila:
             self.en_celda = True
             self.texto_celda = []
@@ -160,14 +250,16 @@ class LectorTablasSHN(HTMLParser):
                 " ".join("".join(self.texto_celda).split())
             )
             self.en_celda = False
+
         elif tag == "tr" and self.en_fila:
             if self.celdas:
                 self.filas.append(self.celdas)
+
             self.en_fila = False
 
 
 def extraer_pronostico_shn(html, ahora=None):
-    """Lee solo el boletín oficial vigente; no infiere mareas futuras."""
+    """Lee solo el boletin oficial vigente."""
 
     ahora = ahora or datetime.now(ZONA_ARGENTINA)
 
@@ -189,7 +281,8 @@ def extraer_pronostico_shn(html, ahora=None):
 
     def fecha(d, h):
         return datetime.strptime(
-            d + " " + h, "%d/%m/%Y %H:%M"
+            d + " " + h,
+            "%d/%m/%Y %H:%M"
         ).replace(tzinfo=ZONA_ARGENTINA)
 
     desde = fecha(m.group(2), m.group(1))
@@ -217,6 +310,7 @@ def extraer_pronostico_shn(html, ahora=None):
 
         if lugar.upper() == "SAN FERNANDO":
             dentro = True
+
         elif lugar and dentro:
             break
 
@@ -229,7 +323,9 @@ def extraer_pronostico_shn(html, ahora=None):
         if not re.fullmatch(r"\d{1,2}:\d{2}", hora):
             continue
 
-        if not re.fullmatch(r"\d{1,2}/\d{1,2}/\d{4}", dia):
+        if not re.fullmatch(
+            r"\d{1,2}/\d{1,2}/\d{4}", dia
+        ):
             continue
 
         try:
@@ -249,7 +345,8 @@ def extraer_pronostico_shn(html, ahora=None):
 
     if not eventos:
         raise ValueError(
-            "No se encontraron pleamares/bajamares de San Fernando"
+            "No se encontraron pleamares/bajamares "
+            "de San Fernando"
         )
 
     return {
@@ -281,7 +378,12 @@ def consultar_pronostico_shn():
 def ejecutar():
     ahora = datetime.now(timezone.utc)
 
-    print("INICIO EJECUCION UTC:", ahora.isoformat(), flush=True)
+    print(
+        "INICIO EJECUCION UTC:",
+        ahora.isoformat(),
+        flush=True
+    )
+
     print(
         "INICIO EJECUCION ARG:",
         ahora.astimezone(ZONA_ARGENTINA).isoformat(),
@@ -289,6 +391,7 @@ def ejecutar():
     )
 
     # Conservamos los datos existentes si alguna fuente falla.
+
     if ARCHIVO.exists():
         try:
             informe = json.loads(
@@ -304,43 +407,68 @@ def ejecutar():
     informe["umbral_alerta_m"] = UMBRAL_ALERTA
 
     informe["advertencia"] = (
-        "Las alturas de las estaciones SHN no equivalen a la profundidad "
-        "real disponible para navegar en Canal Villanueva."
+        "Las alturas de las estaciones SHN no equivalen "
+        "a la profundidad real disponible para navegar "
+        "en Canal Villanueva."
     )
 
-    # Eliminamos las claves INA heredadas de ejecuciones anteriores.
-    for clave in ("dique_lujan", "error_ina", "ultima_consulta_ina_utc",
-                  "siteCode", "seriesId", "altura_m", "fecha_medicion",
-                  "fecha_actualizacion", "altura_anterior_m", "diferencia_m",
-                  "tendencia", "alerta", "estacion"):
+    # Eliminamos las claves INA heredadas.
+
+    for clave in (
+        "dique_lujan",
+        "error_ina",
+        "ultima_consulta_ina_utc",
+        "siteCode",
+        "seriesId",
+        "altura_m",
+        "fecha_medicion",
+        "fecha_actualizacion",
+        "altura_anterior_m",
+        "diferencia_m",
+        "tendencia",
+        "alerta",
+        "estacion"
+    ):
         informe.pop(clave, None)
 
     fuentes_actualizadas = 0
+
     try:
-        estaciones, mediciones_por_estacion = consultar_estaciones_shn()
+        estaciones, mediciones_por_estacion = (
+            consultar_estaciones_shn()
+        )
+
         for clave, valor in estaciones.items():
-            # No publicar datos anteriores si la estación no está en el CSV.
             informe[clave] = valor
+
         informe["ultima_consulta_shn_utc"] = ahora.isoformat()
         informe["error_shn"] = None
-        for clave, nombre in (("san_fernando", "San Fernando"),
-                              ("pilote_norden", "Pilote Norden"),
-                              ("martin_garcia", "Martín García")):
+
+        for clave, nombre in (
+            ("san_fernando", "San Fernando"),
+            ("pilote_norden", "Pilote Norden"),
+            ("martin_garcia", "Martín García")
+        ):
             ruta = Path(f"historial_{clave}.json")
+
             ruta.write_text(
                 json.dumps({
                     "estacion": nombre,
                     "fuente": "Servicio de Hidrografia Naval",
                     "consulta_utc": ahora.isoformat(),
                     "mediciones": mediciones_por_estacion[clave],
-                }, ensure_ascii=False, indent=2), encoding="utf-8"
+                }, ensure_ascii=False, indent=2),
+                encoding="utf-8"
             )
+
         fuentes_actualizadas += 1
+
     except Exception as error:
         informe["error_shn"] = str(error)
         print("ERROR SHN:", error)
 
     # PLEAMARES Y BAJAMARES PREVISTAS - SHN
+
     try:
         pronostico = consultar_pronostico_shn()
 
@@ -363,6 +491,7 @@ def ejecutar():
         print("AVISO PRONOSTICO SHN:", error)
 
         # Evitar publicar boletines vencidos.
+
         if PRONOSTICO.exists():
             try:
                 viejo = json.loads(
@@ -398,6 +527,7 @@ def ejecutar():
         "FIN EJECUCION UTC:",
         datetime.now(timezone.utc).isoformat()
     )
+
     print("Archivo actualizado:", ARCHIVO)
     print("Fuentes actualizadas:", fuentes_actualizadas)
 
