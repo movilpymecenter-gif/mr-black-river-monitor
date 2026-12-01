@@ -1,6 +1,5 @@
-import csv
+import xml.etree.ElementTree as ET
 import unicodedata
-import io
 import json
 import re
 from html.parser import HTMLParser
@@ -12,7 +11,7 @@ from zoneinfo import ZoneInfo
 # MR. BLACK RIVER MONITOR
 # Fuente: Servicio de Hidrografia Naval
 
-URL_SHN = "https://www.hidro.gov.ar/oceanografia/AlturasHorarias.asp?export=csv"
+URL_SHN = "https://www.hidro.gob.ar/RSS/AHrss.asp"
 URL_PRONOSTICO_SHN = "https://www.hidro.gov.ar/oceanografia/pronostico.asp"
 
 ARCHIVO = Path("ultimo_estado.json")
@@ -55,91 +54,36 @@ def normalizar_columna(texto):
 
 
 def consultar_estaciones_shn():
-    contenido = descargar(URL_SHN, evitar_cache=True)
-
-    # Compatibilidad con UTF-8 y Windows-1252.
-    try:
-        texto = contenido.decode("utf-8-sig")
-        print("CODIFICACION SHN: UTF-8")
-    except UnicodeDecodeError:
-        texto = contenido.decode("cp1252").lstrip("\ufeff")
-        print("CODIFICACION SHN: Windows-1252")
-
-    lector = csv.DictReader(io.StringIO(texto), delimiter=";")
-    columnas = lector.fieldnames or []
-    columnas_normalizadas = {
-        normalizar_columna(c): c for c in columnas
-    }
-
-    fecha_col = columnas_normalizadas.get("fecha y hora")
-
-    if not fecha_col:
-        raise RuntimeError("SHN: falta columna Fecha y hora")
-
+    contenido = descargar(URL_SHN)
+    item = ET.fromstring(contenido).find("./channel/item")
+    if item is None or not item.findtext("description"):
+        raise RuntimeError("RSS SHN sin datos")
+    texto = normalizar_columna(item.findtext("description"))
     estaciones = {
-        "san_fernando": (
-            "San Fernando",
-            ["san fernando"]
-        ),
-        "pilote_norden": (
-            "Pilote Norden",
-            ["pilote norden", "pilote nordern"]
-        ),
-        "martin_garcia": (
-            "Martín García",
-            ["martin garcia", "isla martin garcia"]
-        ),
+        "san_fernando": ("San Fernando", ["san fernando"]),
+        "pilote_norden": ("Pilote Norden", ["pilote norden"]),
+        "martin_garcia": ("Martín García", ["martin garcia"]),
     }
-
-    seleccion = {}
-
+    mediciones = {}
+    disponibles = set()
+    ahora = datetime.now(ZONA_ARGENTINA)
     for clave, (nombre, alternativas) in estaciones.items():
-        columna = next(
-            (
-                columnas_normalizadas[a]
-                for a in alternativas
-                if a in columnas_normalizadas
-            ),
-            None
-        )
-
-        if columna is None:
-            print(
-                f"AVISO SHN: no se encontro columna "
-                f"{nombre}. Disponibles: {columnas}"
-            )
-
-        seleccion[clave] = columna
-
-    mediciones = {clave: [] for clave in estaciones}
-
-    for fila in lector:
-        try:
-            fecha = datetime.strptime(
-                (fila.get(fecha_col) or "").strip(),
-                "%d/%m/%Y %H:%M"
-            )
-        except ValueError:
-            continue
-
-        for clave, columna in seleccion.items():
-            if not columna:
-                continue
-
-            valor = (fila.get(columna) or "").strip()
-
-            try:
-                altura = float(valor.replace(",", "."))
-            except ValueError:
-                continue
-
-            if not (-5 < altura < 10):
-                continue
-
-            mediciones[clave].append({
-                "fecha": fecha.isoformat(),
-                "altura_m": altura
-            })
+        ruta = Path(f"historial_{clave}.json")
+        anteriores = json.loads(ruta.read_text(encoding="utf-8"))["mediciones"] if ruta.exists() else []
+        if not isinstance(anteriores, list):
+            raise ValueError(f"Historial invalido: {clave}")
+        por_fecha = {d["fecha"]: d for d in anteriores}
+        patron = re.escape(alternativas[0]) + r"[^:<]*:\s*(-?\d+(?:[.,]\d+)?)\s*m\s*\((\d{2}/\d{2}/\d{4} \d{2}:\d{2})\)"
+        m = re.search(patron, texto)
+        if m:
+            altura = float(m.group(1).replace(",", "."))
+            fecha = datetime.strptime(m.group(2), "%d/%m/%Y %H:%M")
+            if -5 < altura < 10 and fecha.replace(tzinfo=ZONA_ARGENTINA) <= ahora + timedelta(minutes=2):
+                por_fecha[fecha.isoformat()] = {"fecha": fecha.isoformat(), "altura_m": altura}
+                disponibles.add(clave)
+        mediciones[clave] = sorted(por_fecha.values(), key=lambda d: d["fecha"])
+    if not disponibles:
+        raise RuntimeError("RSS SHN sin mediciones validas")
 
     resultado = {}
     ahora = datetime.now(ZONA_ARGENTINA)
@@ -150,7 +94,7 @@ def consultar_estaciones_shn():
             key=lambda x: x["fecha"]
         )
 
-        if not datos:
+        if not datos or clave not in disponibles:
             resultado[clave] = None
             print(
                 f"AVISO SHN: {nombre} "

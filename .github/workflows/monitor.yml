@@ -10,7 +10,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: monitor-mr-black
+  group: monitor-mr-black-${{ github.ref_name }}
   cancel-in-progress: false
 
 jobs:
@@ -21,7 +21,7 @@ jobs:
       - name: Descargar repositorio
         uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ github.ref_name }}
           persist-credentials: true
 
       - name: Configurar Python
@@ -37,42 +37,21 @@ jobs:
         run: |
           set -e
 
+          RAMA="${{ github.ref_name }}"
+
           git config user.name "Mr Black Monitor"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          # Guardar los JSON generados por monitor.py
-          mkdir -p /tmp/mr-black-datos
-
-          archivos=(
-            ultimo_estado.json
-            historial_san_fernando.json
-            historial_pilote_norden.json
-            historial_martin_garcia.json
+          git add -A -- \
+            ultimo_estado.json \
+            historial_san_fernando.json \
+            historial_pilote_norden.json \
+            historial_martin_garcia.json \
             pronostico_san_fernando.json
-          )
 
-          for archivo in "${archivos[@]}"; do
-            if [ -f "$archivo" ]; then
-              cp "$archivo" "/tmp/mr-black-datos/$archivo"
-            fi
-          done
-
-          # Obtener la última versión del repositorio
-          git fetch origin main
-          git reset --hard origin/main
-
-          # Restaurar los JSON recién generados
-          for archivo in "${archivos[@]}"; do
-            if [ -f "/tmp/mr-black-datos/$archivo" ]; then
-              cp "/tmp/mr-black-datos/$archivo" "$archivo"
-              git add "$archivo"
-            fi
-          done
-
-          # Publicar solamente si existen cambios
           if git diff --cached --quiet; then
             echo "No hay cambios para publicar."
           else
             git commit -m "Actualizar mediciones e historiales SHN Mr Black"
-            git push origin HEAD:main
+            git push origin "HEAD:$RAMA"
           fi
