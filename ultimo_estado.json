@@ -1,47 +1,47 @@
 {
   "monitor": "Mr. Black River Monitor",
-  "consulta_utc": "2026-12-01T23:50:34.517255+00:00",
+  "consulta_utc": "2026-12-01T23:55:24.937083+00:00",
   "umbral_alerta_m": 0.5,
   "advertencia": "Las alturas de las estaciones SHN no equivalen a la profundidad real disponible para navegar en Canal Villanueva.",
   "san_fernando": {
     "estacion": "San Fernando",
     "fuente": "Servicio de Hidrografia Naval",
     "altura_m": 0.43,
-    "fecha_medicion": "2026-12-01T20:49:00",
+    "fecha_medicion": "2026-12-01T20:54:00",
     "altura_anterior_m": 0.43,
     "diferencia_m": 0.0,
     "tendencia": "ESTABLE",
-    "antiguedad_min": 1.6,
+    "antiguedad_min": 1.4,
     "medicion_antigua": false,
     "umbral_antiguedad_min": 60,
-    "cantidad_mediciones": 319
+    "cantidad_mediciones": 320
   },
-  "ultima_consulta_shn_utc": "2026-12-01T23:50:34.517255+00:00",
+  "ultima_consulta_shn_utc": "2026-12-01T23:55:24.937083+00:00",
   "error_shn": null,
   "pilote_norden": {
     "estacion": "Pilote Norden",
     "fuente": "Servicio de Hidrografia Naval",
-    "altura_m": 1.11,
-    "fecha_medicion": "2026-12-01T20:36:00",
-    "altura_anterior_m": 1.1,
-    "diferencia_m": 0.01,
+    "altura_m": 1.13,
+    "fecha_medicion": "2026-12-01T20:42:00",
+    "altura_anterior_m": 1.11,
+    "diferencia_m": 0.02,
     "tendencia": "SUBIENDO",
-    "antiguedad_min": 14.6,
+    "antiguedad_min": 13.4,
     "medicion_antigua": false,
     "umbral_antiguedad_min": 60,
-    "cantidad_mediciones": 296
+    "cantidad_mediciones": 297
   },
   "martin_garcia": {
     "estacion": "Martín García",
     "fuente": "Servicio de Hidrografia Naval",
     "altura_m": 0.93,
-    "fecha_medicion": "2026-12-01T20:44:00",
+    "fecha_medicion": "2026-12-01T20:48:00",
     "altura_anterior_m": 0.93,
     "diferencia_m": 0.0,
     "tendencia": "ESTABLE",
-    "antiguedad_min": 6.6,
+    "antiguedad_min": 7.4,
     "medicion_antigua": false,
     "umbral_antiguedad_min": 60,
-    "cantidad_mediciones": 304
+    "cantidad_mediciones": 305
   }
 }
