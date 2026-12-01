@@ -54,7 +54,10 @@ def normalizar_columna(texto):
 
 def consultar_estaciones_shn():
     contenido = descargar(URL_SHN, evitar_cache=True)
-    texto = contenido.decode("cp1252").lstrip("\ufeff")
+        try:
+        texto = contenido.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        texto = contenido.decode("cp1252").lstrip("\ufeff")
     lector = csv.DictReader(io.StringIO(texto), delimiter=";")
     columnas = lector.fieldnames or []
     columnas_normalizadas = {normalizar_columna(c): c for c in columnas}
