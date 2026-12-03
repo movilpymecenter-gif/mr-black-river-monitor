@@ -2,9 +2,9 @@
   "estacion": "San Fernando",
   "fuente": "Servicio de Hidrografía Naval (SHN)",
   "url_fuente": "https://www.hidro.gov.ar/oceanografia/pronostico.asp",
-  "valido_desde": "2026-12-02T23:00:00-03:00",
-  "valido_hasta": "2026-12-03T11:00:00-03:00",
-  "consulta_utc": "2026-12-03T09:45:53.621466+00:00",
+  "valido_desde": "2026-12-03T07:00:00-03:00",
+  "valido_hasta": "2026-12-03T19:00:00-03:00",
+  "consulta_utc": "2026-12-03T09:50:43.491715+00:00",
   "eventos": [
     {
       "tipo": "BAJAMAR",
