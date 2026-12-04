@@ -1,35 +1,47 @@
 {
   "monitor": "Mr. Black River Monitor",
-  "consulta_utc": "2026-12-04T12:25:26.126459+00:00",
+  "consulta_utc": "2026-12-04T12:30:56.351581+00:00",
   "umbral_alerta_m": 0.5,
   "advertencia": "Las alturas de las estaciones SHN no equivalen a la profundidad real disponible para navegar en Canal Villanueva.",
   "san_fernando": {
     "estacion": "San Fernando",
     "fuente": "Servicio de Hidrografia Naval",
-    "altura_m": 0.93,
-    "fecha_medicion": "2026-12-04T09:24:00",
+    "altura_m": 0.91,
+    "fecha_medicion": "2026-12-04T09:30:00",
     "altura_anterior_m": 0.93,
-    "diferencia_m": 0.0,
-    "tendencia": "ESTABLE",
-    "antiguedad_min": 1.5,
+    "diferencia_m": -0.02,
+    "tendencia": "BAJANDO",
+    "antiguedad_min": 1.0,
     "medicion_antigua": false,
     "umbral_antiguedad_min": 60,
-    "cantidad_mediciones": 1036
+    "cantidad_mediciones": 1037
   },
-  "ultima_consulta_shn_utc": "2026-12-04T12:25:26.126459+00:00",
+  "ultima_consulta_shn_utc": "2026-12-04T12:30:56.351581+00:00",
   "error_shn": null,
   "pilote_norden": {
     "estacion": "Pilote Norden",
     "fuente": "Servicio de Hidrografia Naval",
-    "altura_m": 0.67,
-    "fecha_medicion": "2026-12-04T09:12:00",
-    "altura_anterior_m": 0.69,
-    "diferencia_m": -0.02,
+    "altura_m": 0.66,
+    "fecha_medicion": "2026-12-04T09:18:00",
+    "altura_anterior_m": 0.67,
+    "diferencia_m": -0.01,
     "tendencia": "BAJANDO",
-    "antiguedad_min": 13.5,
+    "antiguedad_min": 13.0,
     "medicion_antigua": false,
     "umbral_antiguedad_min": 60,
-    "cantidad_mediciones": 860
+    "cantidad_mediciones": 861
   },
-  "martin_garcia": null
+  "martin_garcia": {
+    "estacion": "Martín García",
+    "fuente": "Servicio de Hidrografia Naval",
+    "altura_m": 1.31,
+    "fecha_medicion": "2026-12-04T09:28:00",
+    "altura_anterior_m": 1.89,
+    "diferencia_m": -0.58,
+    "tendencia": "BAJANDO",
+    "antiguedad_min": 3.0,
+    "medicion_antigua": false,
+    "umbral_antiguedad_min": 60,
+    "cantidad_mediciones": 654
+  }
 }
