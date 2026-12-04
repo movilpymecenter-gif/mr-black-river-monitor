@@ -4,7 +4,7 @@
   "url_fuente": "https://www.hidro.gov.ar/oceanografia/pronostico.asp",
   "valido_desde": "2026-12-04T07:00:00-03:00",
   "valido_hasta": "2026-12-04T19:00:00-03:00",
-  "consulta_utc": "2026-12-04T16:50:41.452662+00:00",
+  "consulta_utc": "2026-12-04T16:55:28.935616+00:00",
   "eventos": [
     {
       "tipo": "BAJAMAR",
