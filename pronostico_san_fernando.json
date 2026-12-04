@@ -4,7 +4,7 @@
   "url_fuente": "https://www.hidro.gov.ar/oceanografia/pronostico.asp",
   "valido_desde": "2026-12-03T23:00:00-03:00",
   "valido_hasta": "2026-12-04T11:00:00-03:00",
-  "consulta_utc": "2026-12-04T03:50:45.679754+00:00",
+  "consulta_utc": "2026-12-04T03:55:32.247640+00:00",
   "eventos": [
     {
       "tipo": "PLEAMAR",
