@@ -1,7 +1,7 @@
 {
   "estacion": "Pilote Norden",
   "fuente": "Servicio de Hidrografia Naval",
-  "consulta_utc": "2026-12-05T15:01:20.046279+00:00",
+  "consulta_utc": "2026-12-05T15:05:25.776673+00:00",
   "mediciones": [
     {
       "fecha": "2026-11-20T19:45:00",
@@ -4134,6 +4134,10 @@
     {
       "fecha": "2026-12-05T11:48:00",
       "altura_m": 0.81
+    },
+    {
+      "fecha": "2026-12-05T11:54:00",
+      "altura_m": 0.82
     }
   ]
 }
