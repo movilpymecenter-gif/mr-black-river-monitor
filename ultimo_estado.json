@@ -1,47 +1,47 @@
 {
   "monitor": "Mr. Black River Monitor",
-  "consulta_utc": "2026-12-05T22:50:33.018759+00:00",
+  "consulta_utc": "2026-12-05T22:55:28.490915+00:00",
   "umbral_alerta_m": 0.5,
   "advertencia": "Las alturas de las estaciones SHN no equivalen a la profundidad real disponible para navegar en Canal Villanueva.",
   "san_fernando": {
     "estacion": "San Fernando",
     "fuente": "Servicio de Hidrografia Naval",
     "altura_m": 0.84,
-    "fecha_medicion": "2026-12-05T19:49:00",
-    "altura_anterior_m": 0.85,
-    "diferencia_m": -0.01,
-    "tendencia": "BAJANDO",
-    "antiguedad_min": 1.6,
+    "fecha_medicion": "2026-12-05T19:54:00",
+    "altura_anterior_m": 0.84,
+    "diferencia_m": 0.0,
+    "tendencia": "ESTABLE",
+    "antiguedad_min": 1.5,
     "medicion_antigua": false,
     "umbral_antiguedad_min": 60,
-    "cantidad_mediciones": 1449
+    "cantidad_mediciones": 1450
   },
-  "ultima_consulta_shn_utc": "2026-12-05T22:50:33.018759+00:00",
+  "ultima_consulta_shn_utc": "2026-12-05T22:55:28.490915+00:00",
   "error_shn": null,
   "pilote_norden": {
     "estacion": "Pilote Norden",
     "fuente": "Servicio de Hidrografia Naval",
     "altura_m": 0.75,
-    "fecha_medicion": "2026-12-05T19:30:00",
+    "fecha_medicion": "2026-12-05T19:42:00",
     "altura_anterior_m": 0.75,
     "diferencia_m": 0.0,
     "tendencia": "ESTABLE",
-    "antiguedad_min": 20.6,
+    "antiguedad_min": 13.5,
     "medicion_antigua": false,
     "umbral_antiguedad_min": 60,
-    "cantidad_mediciones": 1059
+    "cantidad_mediciones": 1060
   },
   "martin_garcia": {
     "estacion": "Martín García",
     "fuente": "Servicio de Hidrografia Naval",
     "altura_m": 1.15,
-    "fecha_medicion": "2026-12-05T19:44:00",
+    "fecha_medicion": "2026-12-05T19:48:00",
     "altura_anterior_m": 1.15,
     "diferencia_m": 0.0,
     "tendencia": "ESTABLE",
-    "antiguedad_min": 6.6,
+    "antiguedad_min": 7.5,
     "medicion_antigua": false,
     "umbral_antiguedad_min": 60,
-    "cantidad_mediciones": 989
+    "cantidad_mediciones": 990
   }
 }
