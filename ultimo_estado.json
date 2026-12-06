@@ -1,47 +1,47 @@
 {
   "monitor": "Mr. Black River Monitor",
-  "consulta_utc": "2026-12-06T23:01:14.349059+00:00",
+  "consulta_utc": "2026-12-06T23:05:24.274379+00:00",
   "umbral_alerta_m": 0.5,
   "advertencia": "Las alturas de las estaciones SHN no equivalen a la profundidad real disponible para navegar en Canal Villanueva.",
   "san_fernando": {
     "estacion": "San Fernando",
     "fuente": "Servicio de Hidrografia Naval",
-    "altura_m": 0.8,
-    "fecha_medicion": "2026-12-06T19:59:00",
-    "altura_anterior_m": 0.81,
+    "altura_m": 0.79,
+    "fecha_medicion": "2026-12-06T20:05:00",
+    "altura_anterior_m": 0.8,
     "diferencia_m": -0.01,
     "tendencia": "BAJANDO",
-    "antiguedad_min": 2.3,
+    "antiguedad_min": 0.4,
     "medicion_antigua": false,
     "umbral_antiguedad_min": 60,
-    "cantidad_mediciones": 1738
+    "cantidad_mediciones": 1739
   },
-  "ultima_consulta_shn_utc": "2026-12-06T23:01:14.349059+00:00",
+  "ultima_consulta_shn_utc": "2026-12-06T23:05:24.274379+00:00",
   "error_shn": null,
   "pilote_norden": {
     "estacion": "Pilote Norden",
     "fuente": "Servicio de Hidrografia Naval",
-    "altura_m": 0.71,
-    "fecha_medicion": "2026-12-06T19:48:00",
-    "altura_anterior_m": 0.72,
+    "altura_m": 0.7,
+    "fecha_medicion": "2026-12-06T19:54:00",
+    "altura_anterior_m": 0.71,
     "diferencia_m": -0.01,
     "tendencia": "BAJANDO",
-    "antiguedad_min": 13.3,
+    "antiguedad_min": 11.4,
     "medicion_antigua": false,
     "umbral_antiguedad_min": 60,
-    "cantidad_mediciones": 1235
+    "cantidad_mediciones": 1236
   },
   "martin_garcia": {
     "estacion": "Martín García",
     "fuente": "Servicio de Hidrografia Naval",
     "altura_m": 1.08,
-    "fecha_medicion": "2026-12-06T19:54:00",
+    "fecha_medicion": "2026-12-06T20:00:00",
     "altura_anterior_m": 1.08,
     "diferencia_m": 0.0,
     "tendencia": "ESTABLE",
-    "antiguedad_min": 7.3,
+    "antiguedad_min": 5.4,
     "medicion_antigua": false,
     "umbral_antiguedad_min": 60,
-    "cantidad_mediciones": 1266
+    "cantidad_mediciones": 1267
   }
 }
