@@ -1,7 +1,7 @@
 {
   "estacion": "San Fernando",
   "fuente": "Servicio de Hidrografia Naval",
-  "consulta_utc": "2026-12-06T19:35:23.766686+00:00",
+  "consulta_utc": "2026-12-06T19:40:41.203338+00:00",
   "mediciones": [
     {
       "fecha": "2026-11-20T19:45:00",
@@ -6790,6 +6790,10 @@
     {
       "fecha": "2026-12-06T16:33:00",
       "altura_m": 0.75
+    },
+    {
+      "fecha": "2026-12-06T16:39:00",
+      "altura_m": 0.76
     }
   ]
 }
