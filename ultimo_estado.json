@@ -1,47 +1,47 @@
 {
   "monitor": "Mr. Black River Monitor",
-  "consulta_utc": "2026-12-06T22:05:31.495221+00:00",
+  "consulta_utc": "2026-12-06T22:10:33.810564+00:00",
   "umbral_alerta_m": 0.5,
   "advertencia": "Las alturas de las estaciones SHN no equivalen a la profundidad real disponible para navegar en Canal Villanueva.",
   "san_fernando": {
     "estacion": "San Fernando",
     "fuente": "Servicio de Hidrografia Naval",
     "altura_m": 0.87,
-    "fecha_medicion": "2026-12-06T19:04:00",
+    "fecha_medicion": "2026-12-06T19:09:00",
     "altura_anterior_m": 0.87,
     "diferencia_m": 0.0,
     "tendencia": "ESTABLE",
-    "antiguedad_min": 1.5,
+    "antiguedad_min": 1.6,
     "medicion_antigua": false,
     "umbral_antiguedad_min": 60,
-    "cantidad_mediciones": 1727
+    "cantidad_mediciones": 1728
   },
-  "ultima_consulta_shn_utc": "2026-12-06T22:05:31.495221+00:00",
+  "ultima_consulta_shn_utc": "2026-12-06T22:10:33.810564+00:00",
   "error_shn": null,
   "pilote_norden": {
     "estacion": "Pilote Norden",
     "fuente": "Servicio de Hidrografia Naval",
-    "altura_m": 0.78,
-    "fecha_medicion": "2026-12-06T18:54:00",
+    "altura_m": 0.77,
+    "fecha_medicion": "2026-12-06T19:00:00",
     "altura_anterior_m": 0.78,
-    "diferencia_m": 0.0,
-    "tendencia": "ESTABLE",
-    "antiguedad_min": 11.5,
+    "diferencia_m": -0.01,
+    "tendencia": "BAJANDO",
+    "antiguedad_min": 10.6,
     "medicion_antigua": false,
     "umbral_antiguedad_min": 60,
-    "cantidad_mediciones": 1227
+    "cantidad_mediciones": 1228
   },
   "martin_garcia": {
     "estacion": "Martín García",
     "fuente": "Servicio de Hidrografia Naval",
     "altura_m": 1.09,
-    "fecha_medicion": "2026-12-06T19:00:00",
+    "fecha_medicion": "2026-12-06T19:04:00",
     "altura_anterior_m": 1.09,
     "diferencia_m": 0.0,
     "tendencia": "ESTABLE",
-    "antiguedad_min": 5.5,
+    "antiguedad_min": 6.6,
     "medicion_antigua": false,
     "umbral_antiguedad_min": 60,
-    "cantidad_mediciones": 1255
+    "cantidad_mediciones": 1256
   }
 }
