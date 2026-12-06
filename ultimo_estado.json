@@ -1,47 +1,47 @@
 {
   "monitor": "Mr. Black River Monitor",
-  "consulta_utc": "2026-12-06T18:15:35.507228+00:00",
+  "consulta_utc": "2026-12-06T18:20:40.033266+00:00",
   "umbral_alerta_m": 0.5,
   "advertencia": "Las alturas de las estaciones SHN no equivalen a la profundidad real disponible para navegar en Canal Villanueva.",
   "san_fernando": {
     "estacion": "San Fernando",
     "fuente": "Servicio de Hidrografia Naval",
-    "altura_m": 0.71,
-    "fecha_medicion": "2026-12-06T15:14:00",
+    "altura_m": 0.7,
+    "fecha_medicion": "2026-12-06T15:18:00",
     "altura_anterior_m": 0.71,
-    "diferencia_m": 0.0,
-    "tendencia": "ESTABLE",
-    "antiguedad_min": 1.6,
+    "diferencia_m": -0.01,
+    "tendencia": "BAJANDO",
+    "antiguedad_min": 2.7,
     "medicion_antigua": false,
     "umbral_antiguedad_min": 60,
-    "cantidad_mediciones": 1681
+    "cantidad_mediciones": 1682
   },
-  "ultima_consulta_shn_utc": "2026-12-06T18:15:35.507228+00:00",
+  "ultima_consulta_shn_utc": "2026-12-06T18:20:40.033266+00:00",
   "error_shn": null,
   "pilote_norden": {
     "estacion": "Pilote Norden",
     "fuente": "Servicio de Hidrografia Naval",
     "altura_m": 0.91,
-    "fecha_medicion": "2026-12-06T15:00:00",
+    "fecha_medicion": "2026-12-06T15:06:00",
     "altura_anterior_m": 0.91,
     "diferencia_m": 0.0,
     "tendencia": "ESTABLE",
-    "antiguedad_min": 15.6,
+    "antiguedad_min": 14.7,
     "medicion_antigua": false,
     "umbral_antiguedad_min": 60,
-    "cantidad_mediciones": 1198
+    "cantidad_mediciones": 1199
   },
   "martin_garcia": {
     "estacion": "Martín García",
     "fuente": "Servicio de Hidrografia Naval",
     "altura_m": 1.1,
-    "fecha_medicion": "2026-12-06T15:10:00",
+    "fecha_medicion": "2026-12-06T15:14:00",
     "altura_anterior_m": 1.1,
     "diferencia_m": 0.0,
     "tendencia": "ESTABLE",
-    "antiguedad_min": 5.6,
+    "antiguedad_min": 6.7,
     "medicion_antigua": false,
     "umbral_antiguedad_min": 60,
-    "cantidad_mediciones": 1211
+    "cantidad_mediciones": 1212
   }
 }
