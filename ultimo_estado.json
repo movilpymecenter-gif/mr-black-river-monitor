@@ -1,47 +1,47 @@
 {
   "monitor": "Mr. Black River Monitor",
-  "consulta_utc": "2026-12-07T13:01:15.221927+00:00",
+  "consulta_utc": "2026-12-07T13:05:26.851064+00:00",
   "umbral_alerta_m": 0.5,
   "advertencia": "Las alturas de las estaciones SHN no equivalen a la profundidad real disponible para navegar en Canal Villanueva.",
   "san_fernando": {
     "estacion": "San Fernando",
     "fuente": "Servicio de Hidrografia Naval",
     "altura_m": 1.13,
-    "fecha_medicion": "2026-12-07T09:59:00",
+    "fecha_medicion": "2026-12-07T10:05:00",
     "altura_anterior_m": 1.13,
     "diferencia_m": 0.0,
     "tendencia": "ESTABLE",
-    "antiguedad_min": 2.3,
+    "antiguedad_min": 0.5,
     "medicion_antigua": false,
     "umbral_antiguedad_min": 60,
-    "cantidad_mediciones": 1906
+    "cantidad_mediciones": 1907
   },
-  "ultima_consulta_shn_utc": "2026-12-07T13:01:15.221927+00:00",
+  "ultima_consulta_shn_utc": "2026-12-07T13:05:26.851064+00:00",
   "error_shn": null,
   "pilote_norden": {
     "estacion": "Pilote Norden",
     "fuente": "Servicio de Hidrografia Naval",
-    "altura_m": 1.0,
-    "fecha_medicion": "2026-12-07T09:48:00",
-    "altura_anterior_m": 1.01,
-    "diferencia_m": -0.01,
-    "tendencia": "BAJANDO",
-    "antiguedad_min": 13.3,
+    "altura_m": 1.04,
+    "fecha_medicion": "2026-12-07T09:54:00",
+    "altura_anterior_m": 1.0,
+    "diferencia_m": 0.04,
+    "tendencia": "SUBIENDO",
+    "antiguedad_min": 11.5,
     "medicion_antigua": false,
     "umbral_antiguedad_min": 60,
-    "cantidad_mediciones": 1356
+    "cantidad_mediciones": 1357
   },
   "martin_garcia": {
     "estacion": "Martín García",
     "fuente": "Servicio de Hidrografia Naval",
     "altura_m": 1.28,
-    "fecha_medicion": "2026-12-07T09:54:00",
+    "fecha_medicion": "2026-12-07T09:58:00",
     "altura_anterior_m": 1.28,
     "diferencia_m": 0.0,
     "tendencia": "ESTABLE",
-    "antiguedad_min": 7.3,
+    "antiguedad_min": 7.5,
     "medicion_antigua": false,
     "umbral_antiguedad_min": 60,
-    "cantidad_mediciones": 1420
+    "cantidad_mediciones": 1421
   }
 }
