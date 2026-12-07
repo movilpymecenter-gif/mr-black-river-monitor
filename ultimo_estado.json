@@ -1,47 +1,47 @@
 {
   "monitor": "Mr. Black River Monitor",
-  "consulta_utc": "2026-12-07T12:50:36.078188+00:00",
+  "consulta_utc": "2026-12-07T12:55:27.143936+00:00",
   "umbral_alerta_m": 0.5,
   "advertencia": "Las alturas de las estaciones SHN no equivalen a la profundidad real disponible para navegar en Canal Villanueva.",
   "san_fernando": {
     "estacion": "San Fernando",
     "fuente": "Servicio de Hidrografia Naval",
     "altura_m": 1.13,
-    "fecha_medicion": "2026-12-07T09:49:00",
+    "fecha_medicion": "2026-12-07T09:55:00",
     "altura_anterior_m": 1.13,
     "diferencia_m": 0.0,
     "tendencia": "ESTABLE",
-    "antiguedad_min": 1.6,
+    "antiguedad_min": 0.5,
     "medicion_antigua": false,
     "umbral_antiguedad_min": 60,
-    "cantidad_mediciones": 1904
+    "cantidad_mediciones": 1905
   },
-  "ultima_consulta_shn_utc": "2026-12-07T12:50:36.078188+00:00",
+  "ultima_consulta_shn_utc": "2026-12-07T12:55:27.143936+00:00",
   "error_shn": null,
   "pilote_norden": {
     "estacion": "Pilote Norden",
     "fuente": "Servicio de Hidrografia Naval",
     "altura_m": 1.01,
-    "fecha_medicion": "2026-12-07T09:36:00",
-    "altura_anterior_m": 1.02,
-    "diferencia_m": -0.01,
-    "tendencia": "BAJANDO",
-    "antiguedad_min": 14.6,
+    "fecha_medicion": "2026-12-07T09:42:00",
+    "altura_anterior_m": 1.01,
+    "diferencia_m": 0.0,
+    "tendencia": "ESTABLE",
+    "antiguedad_min": 13.5,
     "medicion_antigua": false,
     "umbral_antiguedad_min": 60,
-    "cantidad_mediciones": 1354
+    "cantidad_mediciones": 1355
   },
   "martin_garcia": {
     "estacion": "Martín García",
     "fuente": "Servicio de Hidrografia Naval",
     "altura_m": 1.28,
-    "fecha_medicion": "2026-12-07T09:44:00",
+    "fecha_medicion": "2026-12-07T09:48:00",
     "altura_anterior_m": 1.28,
     "diferencia_m": 0.0,
     "tendencia": "ESTABLE",
-    "antiguedad_min": 6.6,
+    "antiguedad_min": 7.5,
     "medicion_antigua": false,
     "umbral_antiguedad_min": 60,
-    "cantidad_mediciones": 1418
+    "cantidad_mediciones": 1419
   }
 }
