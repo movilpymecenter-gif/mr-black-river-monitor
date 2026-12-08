@@ -1,7 +1,7 @@
 {
   "estacion": "Martín García",
   "fuente": "Servicio de Hidrografia Naval",
-  "consulta_utc": "2026-12-08T20:15:39.588355+00:00",
+  "consulta_utc": "2026-12-08T20:20:45.873314+00:00",
   "mediciones": [
     {
       "fecha": "2026-11-20T19:45:00",
@@ -7033,6 +7033,10 @@
     },
     {
       "fecha": "2026-12-08T17:08:00",
+      "altura_m": 1.29
+    },
+    {
+      "fecha": "2026-12-08T17:14:00",
       "altura_m": 1.29
     }
   ]
