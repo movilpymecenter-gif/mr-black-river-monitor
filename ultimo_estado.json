@@ -1,47 +1,47 @@
 {
   "monitor": "Mr. Black River Monitor",
-  "consulta_utc": "2026-12-09T16:50:43.560598+00:00",
+  "consulta_utc": "2026-12-09T16:56:00.275041+00:00",
   "umbral_alerta_m": 0.5,
   "advertencia": "Las alturas de las estaciones SHN no equivalen a la profundidad real disponible para navegar en Canal Villanueva.",
   "san_fernando": {
     "estacion": "San Fernando",
     "fuente": "Servicio de Hidrografia Naval",
     "altura_m": 0.51,
-    "fecha_medicion": "2026-12-09T13:49:00",
-    "altura_anterior_m": 0.52,
-    "diferencia_m": -0.01,
-    "tendencia": "BAJANDO",
-    "antiguedad_min": 1.7,
+    "fecha_medicion": "2026-12-09T13:54:00",
+    "altura_anterior_m": 0.51,
+    "diferencia_m": 0.0,
+    "tendencia": "ESTABLE",
+    "antiguedad_min": 2.1,
     "medicion_antigua": false,
     "umbral_antiguedad_min": 60,
-    "cantidad_mediciones": 2521
+    "cantidad_mediciones": 2522
   },
-  "ultima_consulta_shn_utc": "2026-12-09T16:50:43.560598+00:00",
+  "ultima_consulta_shn_utc": "2026-12-09T16:56:00.275041+00:00",
   "error_shn": null,
   "pilote_norden": {
     "estacion": "Pilote Norden",
     "fuente": "Servicio de Hidrografia Naval",
     "altura_m": 0.34,
-    "fecha_medicion": "2026-12-09T13:36:00",
+    "fecha_medicion": "2026-12-09T13:42:00",
     "altura_anterior_m": 0.34,
     "diferencia_m": 0.0,
     "tendencia": "ESTABLE",
-    "antiguedad_min": 14.7,
+    "antiguedad_min": 14.1,
     "medicion_antigua": false,
     "umbral_antiguedad_min": 60,
-    "cantidad_mediciones": 1734
+    "cantidad_mediciones": 1735
   },
   "martin_garcia": {
     "estacion": "Martín García",
     "fuente": "Servicio de Hidrografia Naval",
     "altura_m": 0.94,
-    "fecha_medicion": "2026-12-09T13:46:00",
+    "fecha_medicion": "2026-12-09T13:50:00",
     "altura_anterior_m": 0.94,
     "diferencia_m": 0.0,
     "tendencia": "ESTABLE",
-    "antiguedad_min": 4.7,
+    "antiguedad_min": 6.1,
     "medicion_antigua": false,
     "umbral_antiguedad_min": 60,
-    "cantidad_mediciones": 1958
+    "cantidad_mediciones": 1959
   }
 }
