@@ -1,47 +1,47 @@
 {
   "monitor": "Mr. Black River Monitor",
-  "consulta_utc": "2026-12-09T10:25:30.223063+00:00",
+  "consulta_utc": "2026-12-09T10:31:01.393875+00:00",
   "umbral_alerta_m": 0.5,
   "advertencia": "Las alturas de las estaciones SHN no equivalen a la profundidad real disponible para navegar en Canal Villanueva.",
   "san_fernando": {
     "estacion": "San Fernando",
     "fuente": "Servicio de Hidrografia Naval",
     "altura_m": 0.89,
-    "fecha_medicion": "2026-12-09T07:23:00",
+    "fecha_medicion": "2026-12-09T07:29:00",
     "altura_anterior_m": 0.89,
     "diferencia_m": 0.0,
     "tendencia": "ESTABLE",
-    "antiguedad_min": 2.6,
+    "antiguedad_min": 2.1,
     "medicion_antigua": false,
     "umbral_antiguedad_min": 60,
-    "cantidad_mediciones": 2445
+    "cantidad_mediciones": 2446
   },
-  "ultima_consulta_shn_utc": "2026-12-09T10:25:30.223063+00:00",
+  "ultima_consulta_shn_utc": "2026-12-09T10:31:01.393875+00:00",
   "error_shn": null,
   "pilote_norden": {
     "estacion": "Pilote Norden",
     "fuente": "Servicio de Hidrografia Naval",
-    "altura_m": 0.82,
-    "fecha_medicion": "2026-12-09T07:12:00",
-    "altura_anterior_m": 0.83,
+    "altura_m": 0.81,
+    "fecha_medicion": "2026-12-09T07:18:00",
+    "altura_anterior_m": 0.82,
     "diferencia_m": -0.01,
     "tendencia": "BAJANDO",
-    "antiguedad_min": 13.6,
+    "antiguedad_min": 13.1,
     "medicion_antigua": false,
     "umbral_antiguedad_min": 60,
-    "cantidad_mediciones": 1677
+    "cantidad_mediciones": 1678
   },
   "martin_garcia": {
     "estacion": "Martín García",
     "fuente": "Servicio de Hidrografia Naval",
     "altura_m": 1.08,
-    "fecha_medicion": "2026-12-09T07:22:00",
-    "altura_anterior_m": 1.09,
-    "diferencia_m": -0.01,
-    "tendencia": "BAJANDO",
-    "antiguedad_min": 3.6,
+    "fecha_medicion": "2026-12-09T07:24:00",
+    "altura_anterior_m": 1.08,
+    "diferencia_m": 0.0,
+    "tendencia": "ESTABLE",
+    "antiguedad_min": 7.1,
     "medicion_antigua": false,
     "umbral_antiguedad_min": 60,
-    "cantidad_mediciones": 1885
+    "cantidad_mediciones": 1886
   }
 }
