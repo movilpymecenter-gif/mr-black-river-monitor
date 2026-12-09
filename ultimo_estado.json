@@ -1,47 +1,47 @@
 {
   "monitor": "Mr. Black River Monitor",
-  "consulta_utc": "2026-12-09T10:35:28.263183+00:00",
+  "consulta_utc": "2026-12-09T10:40:36.475541+00:00",
   "umbral_alerta_m": 0.5,
   "advertencia": "Las alturas de las estaciones SHN no equivalen a la profundidad real disponible para navegar en Canal Villanueva.",
   "san_fernando": {
     "estacion": "San Fernando",
     "fuente": "Servicio de Hidrografia Naval",
     "altura_m": 0.89,
-    "fecha_medicion": "2026-12-09T07:34:00",
+    "fecha_medicion": "2026-12-09T07:39:00",
     "altura_anterior_m": 0.89,
     "diferencia_m": 0.0,
     "tendencia": "ESTABLE",
-    "antiguedad_min": 1.5,
+    "antiguedad_min": 1.7,
     "medicion_antigua": false,
     "umbral_antiguedad_min": 60,
-    "cantidad_mediciones": 2447
+    "cantidad_mediciones": 2448
   },
-  "ultima_consulta_shn_utc": "2026-12-09T10:35:28.263183+00:00",
+  "ultima_consulta_shn_utc": "2026-12-09T10:40:36.475541+00:00",
   "error_shn": null,
   "pilote_norden": {
     "estacion": "Pilote Norden",
     "fuente": "Servicio de Hidrografia Naval",
-    "altura_m": 0.81,
-    "fecha_medicion": "2026-12-09T07:24:00",
+    "altura_m": 0.8,
+    "fecha_medicion": "2026-12-09T07:30:00",
     "altura_anterior_m": 0.81,
-    "diferencia_m": 0.0,
-    "tendencia": "ESTABLE",
-    "antiguedad_min": 11.5,
+    "diferencia_m": -0.01,
+    "tendencia": "BAJANDO",
+    "antiguedad_min": 10.7,
     "medicion_antigua": false,
     "umbral_antiguedad_min": 60,
-    "cantidad_mediciones": 1679
+    "cantidad_mediciones": 1680
   },
   "martin_garcia": {
     "estacion": "Martín García",
     "fuente": "Servicio de Hidrografia Naval",
     "altura_m": 1.08,
-    "fecha_medicion": "2026-12-09T07:30:00",
+    "fecha_medicion": "2026-12-09T07:34:00",
     "altura_anterior_m": 1.08,
     "diferencia_m": 0.0,
     "tendencia": "ESTABLE",
-    "antiguedad_min": 5.5,
+    "antiguedad_min": 6.7,
     "medicion_antigua": false,
     "umbral_antiguedad_min": 60,
-    "cantidad_mediciones": 1887
+    "cantidad_mediciones": 1888
   }
 }
