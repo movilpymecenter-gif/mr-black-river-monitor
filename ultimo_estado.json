@@ -1,47 +1,47 @@
 {
   "monitor": "Mr. Black River Monitor",
-  "consulta_utc": "2026-12-09T08:55:24.538799+00:00",
+  "consulta_utc": "2026-12-09T09:01:11.908416+00:00",
   "umbral_alerta_m": 0.5,
   "advertencia": "Las alturas de las estaciones SHN no equivalen a la profundidad real disponible para navegar en Canal Villanueva.",
   "san_fernando": {
     "estacion": "San Fernando",
     "fuente": "Servicio de Hidrografia Naval",
-    "altura_m": 0.87,
-    "fecha_medicion": "2026-12-09T05:54:00",
+    "altura_m": 0.88,
+    "fecha_medicion": "2026-12-09T05:59:00",
     "altura_anterior_m": 0.87,
-    "diferencia_m": 0.0,
-    "tendencia": "ESTABLE",
-    "antiguedad_min": 1.4,
+    "diferencia_m": 0.01,
+    "tendencia": "SUBIENDO",
+    "antiguedad_min": 2.3,
     "medicion_antigua": false,
     "umbral_antiguedad_min": 60,
-    "cantidad_mediciones": 2427
+    "cantidad_mediciones": 2428
   },
-  "ultima_consulta_shn_utc": "2026-12-09T08:55:24.538799+00:00",
+  "ultima_consulta_shn_utc": "2026-12-09T09:01:11.908416+00:00",
   "error_shn": null,
   "pilote_norden": {
     "estacion": "Pilote Norden",
     "fuente": "Servicio de Hidrografia Naval",
     "altura_m": 0.88,
-    "fecha_medicion": "2026-12-09T05:42:00",
+    "fecha_medicion": "2026-12-09T05:48:00",
     "altura_anterior_m": 0.88,
     "diferencia_m": 0.0,
     "tendencia": "ESTABLE",
-    "antiguedad_min": 13.4,
+    "antiguedad_min": 13.3,
     "medicion_antigua": false,
     "umbral_antiguedad_min": 60,
-    "cantidad_mediciones": 1662
+    "cantidad_mediciones": 1663
   },
   "martin_garcia": {
     "estacion": "Martín García",
     "fuente": "Servicio de Hidrografia Naval",
     "altura_m": 1.11,
-    "fecha_medicion": "2026-12-09T05:48:00",
+    "fecha_medicion": "2026-12-09T05:54:00",
     "altura_anterior_m": 1.11,
     "diferencia_m": 0.0,
     "tendencia": "ESTABLE",
-    "antiguedad_min": 7.4,
+    "antiguedad_min": 7.3,
     "medicion_antigua": false,
     "umbral_antiguedad_min": 60,
-    "cantidad_mediciones": 1870
+    "cantidad_mediciones": 1871
   }
 }
