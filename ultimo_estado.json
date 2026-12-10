@@ -1,35 +1,35 @@
 {
   "monitor": "Mr. Black River Monitor",
-  "consulta_utc": "2026-12-10T19:50:42.078842+00:00",
+  "consulta_utc": "2026-12-10T19:55:26.572941+00:00",
   "umbral_alerta_m": 0.5,
   "advertencia": "Las alturas de las estaciones SHN no equivalen a la profundidad real disponible para navegar en Canal Villanueva.",
   "san_fernando": {
     "estacion": "San Fernando",
     "fuente": "Servicio de Hidrografia Naval",
-    "altura_m": 0.33,
-    "fecha_medicion": "2026-12-10T16:50:00",
-    "altura_anterior_m": 0.3,
-    "diferencia_m": 0.03,
+    "altura_m": 0.35,
+    "fecha_medicion": "2026-12-10T16:54:00",
+    "altura_anterior_m": 0.33,
+    "diferencia_m": 0.02,
     "tendencia": "SUBIENDO",
-    "antiguedad_min": 0.7,
+    "antiguedad_min": 1.5,
     "medicion_antigua": false,
     "umbral_antiguedad_min": 60,
-    "cantidad_mediciones": 2839
+    "cantidad_mediciones": 2840
   },
-  "ultima_consulta_shn_utc": "2026-12-10T19:50:42.078842+00:00",
+  "ultima_consulta_shn_utc": "2026-12-10T19:55:26.572941+00:00",
   "error_shn": null,
   "pilote_norden": {
     "estacion": "Pilote Norden",
     "fuente": "Servicio de Hidrografia Naval",
-    "altura_m": 1.03,
-    "fecha_medicion": "2026-12-10T16:36:00",
-    "altura_anterior_m": 1.01,
+    "altura_m": 1.05,
+    "fecha_medicion": "2026-12-10T16:42:00",
+    "altura_anterior_m": 1.03,
     "diferencia_m": 0.02,
     "tendencia": "SUBIENDO",
-    "antiguedad_min": 14.7,
+    "antiguedad_min": 13.5,
     "medicion_antigua": false,
     "umbral_antiguedad_min": 60,
-    "cantidad_mediciones": 1976
+    "cantidad_mediciones": 1977
   },
   "martin_garcia": null
 }
