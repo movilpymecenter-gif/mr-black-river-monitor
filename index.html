@@ -375,6 +375,11 @@ a { color: var(--cyan); }
     ↻ Actualizar datos
   </button>
 </header>
+<aside id="aviso-shn" role="status" hidden style="background:#302719;color:#fff3d6;border:1px solid #926c32;border-left:5px solid #ffc766;border-radius:14px;padding:16px 20px;margin:16px 0;line-height:1.5">
+<strong style="color:#ffd07a;font-size:1.1rem">⚠ Actualización parcial del monitor</strong>
+<div style="margin:5px 0">Estamos trabajando para restablecer la consulta automática de datos del Servicio de Hidrografía Naval (SHN). Verificá la fecha y hora de cada lectura antes de usarla.</div>
+<div id="aviso-detalle" style="font-size:.94rem;color:#ffdfaa"></div>
+</aside>
 <section class="card" style="margin:16px 0;display:flex;gap:20px;align-items:center;flex-wrap:wrap">
 <div style="flex:1 1 300px;min-width:0">
 <iframe src="https://copernicus.com.ar/widget/rio/san-fernando" title="Altura del río Luján en San Fernando — Copernicus" width="100%" height="236" style="max-width:400px;border:0;border-radius:12px;display:block" loading="lazy"></iframe>
@@ -1041,6 +1046,9 @@ async function loadTideForecast() {
 
     const now = new Date();
     const until = parseDate(forecast.valido_hasta);
+    avisoDesde=parseDate(forecast.valido_desde);
+    avisoHasta=forecast.eventos?.length ? until : null;
+    actualizarAviso();
 
     if (!until || now > until) {
       status.textContent =
@@ -1082,6 +1090,7 @@ async function loadTideForecast() {
       : "No quedan eventos futuros en el boletín vigente.";
 
   } catch (error) {
+    avisoHasta=null; actualizarAviso();
     status.textContent =
       "⚠ Pronóstico SHN no disponible.";
 
@@ -1104,6 +1113,7 @@ async function loadRiver() {
   try {
     const data = await getJSON("ultimo_estado.json");
 
+    avisoDatos=data; actualizarAviso();
     renderRiver(data);
 
     try {
@@ -1136,6 +1146,7 @@ async function loadRiver() {
     }
 
   } catch (error) {
+    avisoDatos=null; actualizarAviso();
     $("status").textContent =
       "⚠ No se pudieron cargar las mediciones: " +
       error.message;
@@ -1662,12 +1673,31 @@ setInterval(
   15 * 1000
 );
 
+let avisoDatos=null, avisoDesde=null, avisoHasta=null;
+function actualizarAviso(){
+  const ahora=Date.now();
+  const estaciones=[["san_fernando","San Fernando"],["martin_garcia","Martín García"],["pilote_norden","Pilote Norden"]];
+  const faltantes=estaciones.filter(([clave])=>{
+    const item=avisoDatos?.[clave];
+    const fecha=localDate(item?.fecha_medicion);
+    return !fecha || !Number.isFinite(item?.altura_m) || ahora-fecha>3600000 || fecha-ahora>120000;
+  }).map(([,nombre])=>nombre);
+  const boletin=avisoDesde && avisoHasta && avisoDesde<=ahora && ahora<avisoHasta;
+  $("aviso-shn").hidden=!faltantes.length && !!boletin;
+  const detalle=[];
+  if(faltantes.length) detalle.push("Sin lectura reciente confirmada en "+faltantes.join(", ")+".");
+  if(!boletin) detalle.push("Sin boletín vigente confirmado.");
+  if(avisoDatos?.consulta_utc) detalle.push("Última consulta registrada del monitor: "+when(avisoDatos.consulta_utc)+".");
+  $("aviso-detalle").textContent=detalle.join(" ");
+}
+setInterval(actualizarAviso, 15000);
 async function refreshAll() {
   await Promise.all([
     loadRiver(),
     loadWeather(),
     loadTideForecast()
   ]);
+  actualizarAviso();
 }
 
 $("refresh").addEventListener(
