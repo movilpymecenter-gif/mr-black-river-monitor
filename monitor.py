@@ -53,12 +53,70 @@ def normalizar_columna(texto):
     ).casefold().strip()
 
 
+import shutil
+import subprocess
+import tempfile
+from html import unescape
+
+
+def pagina_shn(nombre):
+    chrome = shutil.which("google-chrome") or shutil.which("chromium")
+    if not chrome:
+        raise RuntimeError("Falta Chrome para consultar la web del SHN")
+    url = "https://www.hidro.gob.ar/oceanografia/" + nombre + ".asp"
+    with tempfile.TemporaryDirectory() as perfil:
+        proceso = subprocess.run([
+            chrome, "--headless", "--disable-gpu", "--disable-dev-shm-usage",
+            "--user-data-dir=" + perfil, "--virtual-time-budget=12000",
+            "--dump-dom", url
+        ], capture_output=True, timeout=40)
+    if proceso.returncode:
+        raise RuntimeError("Chrome SHN: " + proceso.stderr.decode(errors="replace")[-350:])
+    dom = proceso.stdout.decode("utf8", errors="replace")
+    bloque = re.search(r"<main\b[^>]*>(.*?)</main>", dom, re.I | re.S)
+    if not bloque:
+        raise ValueError("Sin contenido principal en " + nombre)
+    return re.sub(r"<(script|style|svg)\b[^>]*>.*?</\1>", " ", bloque[1], flags=re.I | re.S)
+
+
+def alturas_web(html, ahora):
+    texto = normalizar_columna(unescape(re.sub(r"<[^>]+>", " ", html)))
+    texto = " ".join(texto.split())
+    patron = (r"\b(san fernando|martin garcia|pilote norden)\s*(?:\(\s*\*+\s*\))?\s*"
+              r"([+-]?\d+(?:[.,]\d+)?)\s*m\s*(\d{2}/\d{2})\s+(\d{2}:\d{2})\b")
+    lineas = []
+    for nombre, altura, dia, hora in re.findall(patron, texto):
+        for anio in (ahora.year, ahora.year - 1, ahora.year + 1):
+            try:
+                fecha = datetime.strptime(f"{dia}/{anio} {hora}", "%d/%m/%Y %H:%M")
+            except ValueError:
+                continue
+            edad = ahora - fecha.replace(tzinfo=ZONA_ARGENTINA)
+            if timedelta(minutes=-2) <= edad <= timedelta(hours=24) and -5 < float(altura.replace(",", ".")) < 10:
+                lineas.append(f"{nombre}: {altura} m ({dia}/{anio} {hora})")
+                break
+    if not lineas:
+        raise ValueError("Web SHN sin alturas recientes reconocibles")
+    return "\n".join(lineas)
+
+
 def consultar_estaciones_shn():
+    try:
+        return leer_estaciones(texto_rss())
+    except (OSError, ET.ParseError, RuntimeError, ValueError) as error:
+        print("Alturas RSS:", error, "Consultando web SHN")
+        return leer_estaciones(alturas_web(pagina_shn("AlturasMareas"), datetime.now(ZONA_ARGENTINA)))
+
+
+def texto_rss():
     contenido = descargar(URL_SHN)
     item = ET.fromstring(contenido).find("./channel/item")
     if item is None or not item.findtext("description"):
         raise RuntimeError("RSS SHN sin datos")
-    texto = normalizar_columna(item.findtext("description"))
+    return normalizar_columna(item.findtext("description"))
+
+
+def leer_estaciones(texto):
     estaciones = {
         "san_fernando": ("San Fernando", ["san fernando"]),
         "pilote_norden": ("Pilote Norden", ["pilote norden"]),
@@ -245,6 +303,8 @@ def extraer_pronostico_shn(html, ahora=None):
     dentro = False
 
     for fila in lector.filas:
+        if dentro and len(fila) == 4 and fila[0].upper() in ("PLEAMAR", "BAJAMAR"):
+            fila = [""] + fila
         if not fila or len(fila) < 5:
             continue
 
@@ -312,6 +372,14 @@ def extraer_pronostico_shn(html, ahora=None):
 
 
 def consultar_pronostico_shn():
+    try:
+        return pronostico_rss()
+    except (OSError, ET.ParseError, RuntimeError, ValueError) as error:
+        print("Pronostico RSS:", error, "Consultando web SHN")
+        return extraer_pronostico_shn(pagina_shn("pronostico"))
+
+
+def pronostico_rss():
     url_rss = "https://www.hidro.gob.ar/RSS/PMrss.asp"
 
     contenido = descargar(url_rss)
@@ -328,11 +396,6 @@ def consultar_pronostico_shn():
         raise RuntimeError("RSS pronostico SHN sin contenido")
 
     return extraer_pronostico_shn(html)
-    contenido = descargar(URL_PRONOSTICO_SHN)
-
-    return extraer_pronostico_shn(
-        contenido.decode("utf-8", errors="replace")
-    )
 
 
 def ejecutar():
@@ -441,6 +504,11 @@ def ejecutar():
             encoding="utf-8"
         )
 
+        fuentes_actualizadas += 1
+        if informe.get("error_shn"):
+            for clave in ("san_fernando", "pilote_norden", "martin_garcia"):
+                if informe.get(clave):
+                    informe[clave]["medicion_antigua"] = True
         print(
             "PRONOSTICO SHN:",
             len(pronostico["eventos"]),
@@ -494,3 +562,4 @@ def ejecutar():
 
 if __name__ == "__main__":
     ejecutar()
+
