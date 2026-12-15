@@ -55,28 +55,81 @@ def normalizar_columna(texto):
 
 import shutil
 import subprocess
-import tempfile
 from html import unescape
+import time
+import socket
 
 
 def pagina_shn(nombre):
-    chrome = shutil.which("google-chrome") or shutil.which("chromium")
-    if not chrome:
-        raise RuntimeError("Falta Chrome para consultar la web del SHN")
-    url = "https://www.hidro.gob.ar/oceanografia/" + nombre + ".asp"
-    with tempfile.TemporaryDirectory() as perfil:
-        proceso = subprocess.run([
-            chrome, "--headless", "--disable-gpu", "--disable-dev-shm-usage",
-            "--user-data-dir=" + perfil, "--virtual-time-budget=12000",
-            "--dump-dom", url
-        ], capture_output=True, timeout=40)
-    if proceso.returncode:
-        raise RuntimeError("Chrome SHN: " + proceso.stderr.decode(errors="replace")[-350:])
-    dom = proceso.stdout.decode("utf8", errors="replace")
-    bloque = re.search(r"<main\b[^>]*>(.*?)</main>", dom, re.I | re.S)
-    if not bloque:
-        raise ValueError("Sin contenido principal en " + nombre)
-    return re.sub(r"<(script|style|svg)\b[^>]*>.*?</\1>", " ", bloque[1], flags=re.I | re.S)
+    driver = shutil.which("chromedriver")
+    if not driver:
+        raise RuntimeError("Falta chromedriver en el entorno de ejecución")
+    with socket.socket() as sock:
+        sock.bind(("127.0.0.1", 0))
+        puerto = sock.getsockname()[1]
+    base = f"http://127.0.0.1:{puerto}"
+
+    def api(ruta, datos=None):
+        req = urllib.request.Request(base + ruta,
+            data=None if datos is None else json.dumps(datos).encode(),
+            headers={"Content-Type": "application/json"})
+        try:
+            with urllib.request.urlopen(req, timeout=35) as resp:
+                return json.load(resp)["value"]
+        except urllib.error.HTTPError as e:
+            raise RuntimeError(e.read().decode(errors="replace")[:400]) from e
+
+    proc = subprocess.Popen([driver, f"--port={puerto}"], stdout=subprocess.DEVNULL)
+    sesion = None
+    try:
+        for _ in range(50):
+            try:
+                if api("/status")["ready"]:
+                    break
+            except OSError:
+                pass
+            time.sleep(.1)
+        opciones = {"browserName": "chrome", "pageLoadStrategy": "eager",
+                    "timeouts": {"pageLoad": 30000},
+                    "goog:chromeOptions": {"args": ["--headless", "--disable-dev-shm-usage",
+                                                     "--window-size=1440,1000"]}}
+        sesion = "/session/" + api("/session", {"capabilities": {"alwaysMatch": opciones}})["sessionId"]
+        api(sesion + "/url", {"url": "https://www.hidro.gob.ar/oceanografia/" + nombre + ".asp"})
+        limite = time.monotonic() + 30
+        muestra = ""
+        while time.monotonic() < limite:
+            texto, tabla = api(sesion + "/execute/sync", {
+                "script": """
+                    const m = document.querySelector('main') || document.body;
+                    return [m.innerText, Array.from(m.querySelectorAll('table'))
+                       .filter(t=>t.getClientRects().length).map(t=>t.outerHTML).join(' ')];
+                """, "args": []})
+            muestra = " ".join(texto.split())[:650]
+            try:
+                if nombre == "AlturasMareas":
+                    lineas = alturas_web(texto, datetime.now(ZONA_ARGENTINA))
+                    if len(lineas.splitlines()) >= 3 or time.monotonic() + 2 >= limite:
+                        return texto
+                else:
+                    html = texto.split("Valores corregidos")[0] + "\n" + tabla
+                    extraer_pronostico_shn(html)
+                    return html
+            except ValueError as exc:
+                muestra += " | " + str(exc)
+            time.sleep(1)
+        raise RuntimeError(f"{nombre} sin datos reconocibles tras 30 s. Texto visible: {muestra}")
+    finally:
+        if sesion:
+            try:
+                urllib.request.urlopen(urllib.request.Request(base + sesion, method="DELETE"), timeout=4).close()
+            except OSError:
+                pass
+        proc.terminate()
+        try:
+            proc.wait(timeout=3)
+        except subprocess.TimeoutExpired:
+            proc.kill()
+            proc.wait()
 
 
 def alturas_web(html, ahora):
@@ -269,7 +322,7 @@ def extraer_pronostico_shn(html, ahora=None):
     texto = " ".join(texto.replace("&nbsp;", " ").split())
 
     patron = (
-        r"VALIDO\s+DESDE\s+LAS\s+(\d{1,2}:\d{2})\s*Hs\s*DE\s*"
+        r"V[AÁ]LIDO\s+DESDE\s+LAS\s+(\d{1,2}:\d{2})\s*Hs\s*DE\s*"
         r"(\d{1,2}/\d{1,2}/\d{4})\s+HASTA\s+LAS\s+"
         r"(\d{1,2}:\d{2})\s*Hs\s*DE\s*(\d{1,2}/\d{1,2}/\d{4})"
     )
