@@ -2,19 +2,14 @@
   "estacion": "San Fernando",
   "fuente": "Servicio de Hidrografía Naval (SHN)",
   "url_fuente": "https://www.hidro.gov.ar/oceanografia/pronostico.asp",
-  "valido_desde": "2026-12-30T23:00:00-03:00",
-  "valido_hasta": "2026-12-31T11:00:00-03:00",
-  "consulta_utc": "2026-12-31T10:20:32.186353+00:00",
+  "valido_desde": "2026-12-31T07:00:00-03:00",
+  "valido_hasta": "2026-12-31T19:00:00-03:00",
+  "consulta_utc": "2026-12-31T10:25:46.602084+00:00",
   "eventos": [
     {
       "tipo": "BAJAMAR",
-      "fecha": "2026-12-31T10:00:00-03:00",
-      "altura_m": 2.0
-    },
-    {
-      "tipo": "PLEAMAR",
-      "fecha": "2026-12-31T14:00:00-03:00",
-      "altura_m": 2.2
+      "fecha": "2026-12-31T21:30:00-03:00",
+      "altura_m": 0.7
     }
   ],
   "advertencia": "Predicción para San Fernando; no equivale a profundidad real en Canal Villanueva."
