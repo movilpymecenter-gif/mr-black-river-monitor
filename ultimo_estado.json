@@ -1,47 +1,47 @@
 {
   "monitor": "Mr. Black River Monitor",
-  "consulta_utc": "2027-01-02T17:30:49.807651+00:00",
+  "consulta_utc": "2027-01-02T17:35:19.809380+00:00",
   "umbral_alerta_m": 0.5,
   "advertencia": "Las alturas de las estaciones SHN no equivalen a la profundidad real disponible para navegar en Canal Villanueva.",
   "san_fernando": {
     "estacion": "San Fernando",
     "fuente": "Servicio de Hidrografia Naval",
     "altura_m": 1.22,
-    "fecha_medicion": "2027-01-02T14:29:00",
-    "altura_anterior_m": 1.23,
-    "diferencia_m": -0.01,
-    "tendencia": "BAJANDO",
-    "antiguedad_min": 1.9,
+    "fecha_medicion": "2027-01-02T14:34:00",
+    "altura_anterior_m": 1.22,
+    "diferencia_m": 0.0,
+    "tendencia": "ESTABLE",
+    "antiguedad_min": 1.4,
     "medicion_antigua": false,
     "umbral_antiguedad_min": 60,
-    "cantidad_mediciones": 6763
+    "cantidad_mediciones": 6764
   },
-  "ultima_consulta_shn_utc": "2027-01-02T17:30:49.807651+00:00",
+  "ultima_consulta_shn_utc": "2027-01-02T17:35:19.809380+00:00",
   "error_shn": null,
   "pilote_norden": {
     "estacion": "Pilote Norden",
     "fuente": "Servicio de Hidrografia Naval",
     "altura_m": 1.16,
-    "fecha_medicion": "2027-01-02T14:18:00",
+    "fecha_medicion": "2027-01-02T14:24:00",
     "altura_anterior_m": 1.16,
     "diferencia_m": 0.0,
     "tendencia": "ESTABLE",
-    "antiguedad_min": 12.9,
+    "antiguedad_min": 11.4,
     "medicion_antigua": false,
     "umbral_antiguedad_min": 60,
-    "cantidad_mediciones": 4697
+    "cantidad_mediciones": 4698
   },
   "martin_garcia": {
     "estacion": "Martín García",
     "fuente": "Servicio de Hidrografia Naval",
     "altura_m": 1.65,
-    "fecha_medicion": "2027-01-02T14:24:00",
+    "fecha_medicion": "2027-01-02T14:30:00",
     "altura_anterior_m": 1.65,
     "diferencia_m": 0.0,
     "tendencia": "ESTABLE",
-    "antiguedad_min": 6.9,
+    "antiguedad_min": 5.4,
     "medicion_antigua": false,
     "umbral_antiguedad_min": 60,
-    "cantidad_mediciones": 4788
+    "cantidad_mediciones": 4789
   }
 }
