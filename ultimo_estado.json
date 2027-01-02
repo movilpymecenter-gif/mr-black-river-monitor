@@ -1,47 +1,47 @@
 {
   "monitor": "Mr. Black River Monitor",
-  "consulta_utc": "2027-01-02T17:45:41.830034+00:00",
+  "consulta_utc": "2027-01-02T17:50:24.702843+00:00",
   "umbral_alerta_m": 0.5,
   "advertencia": "Las alturas de las estaciones SHN no equivalen a la profundidad real disponible para navegar en Canal Villanueva.",
   "san_fernando": {
     "estacion": "San Fernando",
     "fuente": "Servicio de Hidrografia Naval",
     "altura_m": 1.22,
-    "fecha_medicion": "2027-01-02T14:43:00",
+    "fecha_medicion": "2027-01-02T14:48:00",
     "altura_anterior_m": 1.22,
     "diferencia_m": 0.0,
     "tendencia": "ESTABLE",
-    "antiguedad_min": 2.7,
+    "antiguedad_min": 2.4,
     "medicion_antigua": false,
     "umbral_antiguedad_min": 60,
-    "cantidad_mediciones": 6766
+    "cantidad_mediciones": 6767
   },
-  "ultima_consulta_shn_utc": "2027-01-02T17:45:41.830034+00:00",
+  "ultima_consulta_shn_utc": "2027-01-02T17:50:24.702843+00:00",
   "error_shn": null,
   "pilote_norden": {
     "estacion": "Pilote Norden",
     "fuente": "Servicio de Hidrografia Naval",
     "altura_m": 1.15,
-    "fecha_medicion": "2027-01-02T14:30:00",
-    "altura_anterior_m": 1.16,
-    "diferencia_m": -0.01,
-    "tendencia": "BAJANDO",
-    "antiguedad_min": 15.7,
+    "fecha_medicion": "2027-01-02T14:36:00",
+    "altura_anterior_m": 1.15,
+    "diferencia_m": 0.0,
+    "tendencia": "ESTABLE",
+    "antiguedad_min": 14.4,
     "medicion_antigua": false,
     "umbral_antiguedad_min": 60,
-    "cantidad_mediciones": 4699
+    "cantidad_mediciones": 4700
   },
   "martin_garcia": {
     "estacion": "Martín García",
     "fuente": "Servicio de Hidrografia Naval",
-    "altura_m": 1.65,
-    "fecha_medicion": "2027-01-02T14:40:00",
+    "altura_m": 1.64,
+    "fecha_medicion": "2027-01-02T14:44:00",
     "altura_anterior_m": 1.65,
-    "diferencia_m": 0.0,
-    "tendencia": "ESTABLE",
-    "antiguedad_min": 5.7,
+    "diferencia_m": -0.01,
+    "tendencia": "BAJANDO",
+    "antiguedad_min": 6.4,
     "medicion_antigua": false,
     "umbral_antiguedad_min": 60,
-    "cantidad_mediciones": 4791
+    "cantidad_mediciones": 4792
   }
 }
